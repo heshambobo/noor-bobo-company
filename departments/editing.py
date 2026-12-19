@@ -28,4 +28,12 @@ def make_scene(frames_dir, audio_path, out_path):
     print("scene done:", out_path, duration, "seconds")
 
 def join_scenes(scene_files, out_path):
-    with open("list.txt", "w
+    with open("list.txt", "w") as f:
+        for scene in scene_files:
+            f.write(f"file '{os.path.abspath(scene)}'\n")
+    subprocess.run(
+        ["ffmpeg", "-y", "-f", "concat", "-safe", "0",
+         "-i", "list.txt", "-c", "copy", out_path],
+        check=True,
+    )
+    print("video done:", out_path)

@@ -1,0 +1,40 @@
+name: Run Company
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 7 * * *"
+
+jobs:
+  make-videos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Noor and Bobo video
+        run: python main.py noor
+
+      - name: Save Noor video
+        uses: actions/upload-artifact@v4
+        with:
+          name: noor-video
+          path: output/final_video.mp4
+
+      - name: Colors Planet video
+        run: python main.py colors
+
+      - name: Save Colors video
+        uses: actions/upload-artifact@v4
+        with:
+          name: colors-video
+          path: output/final_video.mp4
